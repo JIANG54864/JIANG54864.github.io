@@ -1,0 +1,473 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>MiniMax-M4技术报告解读 | 姜将的个人博客</title><meta name="author" content="姜将"><meta name="copyright" content="姜将"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="博客:MiniMax M4: 算力约束下的智能前沿 - MiniMax Research 技术报告：https:&#x2F;&#x2F;github.com&#x2F;MiniMax-AI&#x2F;MiniMax-M4 基模技术报告一定要及时看，不然很快就过时了就更不想看了。 一、 概览 添加图片注释，不超过 140 字（可选） 原生多模态混合专家（MoE）大模型  模型规格：总参数量 2.74T，每 Token 激活参数量 66B，">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MiniMax-M4技术报告解读">
+<meta property="og:url" content="http://jiang54864.github.io/%E7%AC%94%E8%AE%B0/MiniMax-M4%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A%E8%A7%A3%E8%AF%BB/index.html">
+<meta property="og:site_name" content="姜将的个人博客">
+<meta property="og:description" content="博客:MiniMax M4: 算力约束下的智能前沿 - MiniMax Research 技术报告：https:&#x2F;&#x2F;github.com&#x2F;MiniMax-AI&#x2F;MiniMax-M4 基模技术报告一定要及时看，不然很快就过时了就更不想看了。 一、 概览 添加图片注释，不超过 140 字（可选） 原生多模态混合专家（MoE）大模型  模型规格：总参数量 2.74T，每 Token 激活参数量 66B，">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://pic1.imgdb.cn/item/6794d01ad0e0a243d4f7e064.jpg">
+<meta property="article:published_time" content="2026-12-06T16:15:43.000Z">
+<meta property="article:modified_time" content="2026-12-06T16:18:24.914Z">
+<meta property="article:author" content="姜将">
+<meta property="article:tag" content="LLM">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://pic1.imgdb.cn/item/6794d01ad0e0a243d4f7e064.jpg"><link rel="shortcut icon" href="https://pic1.imgdb.cn/item/6794d01ad0e0a243d4f7e064.jpg"><link rel="canonical" href="http://jiang54864.github.io/%E7%AC%94%E8%AE%B0/MiniMax-M4%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A%E8%A7%A3%E8%AF%BB/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"你已切换为繁体","cht_to_chs":"你已切换为简体","day_to_night":"你已切换为深色模式","night_to_day":"你已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'MiniMax-M4技术报告解读',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-07 00:18:24'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 6.3.0"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>const preloader = {
+  endLoading: () => {
+    document.body.style.overflow = '';
+    document.getElementById('loading-box').classList.add("loaded")
+  },
+  initLoading: () => {
+    document.body.style.overflow = 'hidden';
+    document.getElementById('loading-box').classList.remove("loaded")
+  }
+}
+
+preloader.initLoading()
+window.addEventListener('load',()=> { preloader.endLoading() })
+
+if (false) {
+  document.addEventListener('pjax:send', () => { preloader.initLoading() })
+  document.addEventListener('pjax:complete', () => { preloader.endLoading() })
+}</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://pic1.imgdb.cn/item/6794d01ad0e0a243d4f7e064.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">42</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">25</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/artitalk/"><i class="fa-fw fa fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="姜将的个人博客"><img class="site-icon" src="https://pic1.imgdb.cn/item/6794d01ad0e0a243d4f7e064.jpg"/><span class="site-name">姜将的个人博客</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/artitalk/"><i class="fa-fw fa fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">MiniMax-M4技术报告解读</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-06T16:15:43.000Z" title="发表于 2026-12-07 00:15:43">2026-12-07</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-06T16:18:24.914Z" title="更新于 2026-12-07 00:18:24">2026-12-07</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%AC%94%E8%AE%B0/">笔记</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">5.6k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>18分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="MiniMax-M4技术报告解读"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><p>博客:<a target="_blank" rel="noopener" href="https://www.minimax.cn/blog/m4">MiniMax M4: 算力约束下的智能前沿 - MiniMax Research</a> 技术报告：<a target="_blank" rel="noopener" href="https://github.com/MiniMax-AI/MiniMax-M4">https://github.com/MiniMax-AI/MiniMax-M4</a></p>
+<p>基模技术报告一定要及时看，不然很快就过时了就更不想看了。</p>
+<h3 id="一、-概览"><a href="#一、-概览" class="headerlink" title="一、 概览"></a>一、 概览</h3><p><img src="v2-98249b3cee8423f1192c346b72911ace_1440w.png" alt="img"></p>
+<p>添加图片注释，不超过 140 字（可选）</p>
+<p>原生多模态混合专家（MoE）大模型</p>
+<ul>
+<li><strong>模型规格</strong>：总参数量 <strong>2.74T</strong>，每 Token 激活参数量 <strong>66B</strong>，支持 <strong>1M（百万）Token</strong> 原生上下文窗口。</li>
+<li><strong>算力分配与扩展潜力</strong>：中训练（Mid-Training）与强化学习（RL）阶段的算力投入分别仅占预训练总算力预算的 <strong>20%</strong> 和 <strong>21%</strong>；全程训练无 Loss Spike，且 RL 阶段的性能随算力增加呈持续攀升态势，尚未出现明显饱和。</li>
+<li><strong>国产算力极致推理效率</strong>：依托硬件感知的架构与推理栈，2.74T 参数的 M4 在华为昇腾 <strong>Ascend 950DT</strong> 上（仅具备 NVIDIA GB300 0.50× 的 HBM 容量/带宽和 0.13× 的 FP4 峰值算力），于单用户 100 tps 速度下实现了 <strong>1,589 tps/chip</strong> 的解码吞吐量，媲美运行在 GB300 上的较小开源模型，并全面超越 GB200 基线。</li>
+<li><strong>智能体能力前沿</strong>：在 30 项涵盖智能体编程、科研与系统工程、通用智能体、芯片设计与金融商业的标准基准中，斩获 <strong>27 项开源权重 SOTA</strong>，在多项评测中逼近甚至超越顶级闭源模型。</li>
+</ul>
+<h3 id="二、-模型架构设计"><a href="#二、-模型架构设计" class="headerlink" title="二、 模型架构设计"></a>二、 模型架构设计</h3><p><img src="v2-378711a54f4ad2ffd8b0a877718e1885_1440w.png" alt="img"></p>
+<p>添加图片注释，不超过 140 字（可选）</p>
+<p>M4 的语言主干包含 <strong>68 层</strong>（前 4 层为稠密层，后 64 层为 MoE 层），隐藏层维度为 <strong>7,168</strong>；每个 MoE 层包含 <strong>384 个路由专家（Top-4 激活）</strong> 与 <strong>1 个共享专家</strong>，专家 FFN 中间维度为 <strong>5,120</strong>，全网采用零中心 RMSNorm 及 QK-Norm。</p>
+<h3 id="1-MiniMax-Sparse-Attention-2（MSA2）"><a href="#1-MiniMax-Sparse-Attention-2（MSA2）" class="headerlink" title="1. MiniMax Sparse Attention 2（MSA2）"></a>1. MiniMax Sparse Attention 2（MSA2）</h3><p>M4 在所有注意力层全面采用 MSA2。MSA2 延续了双分支范式（轻量级索引分支按块筛选 Top-k，主分支做精确 Softmax 注意力），并针对显存占用、算术强度与长上下文索引瓶颈提出四大核心创新：</p>
+<ul>
+<li><strong>共享 KV 的 MQA 与无旋转 Value</strong>：主分支配置 128 个 Q 头共享 1 个 KV 头（H<em>q=128, H</em>{kv}=1），头维度 d_h=256。每个 Token 每层仅缓存 1 个 256 维共享向量 c_j，前 64 维施加 RoPE 与其余 192 维共同构成 Key，而 Value <strong>仅取非旋转的 192 维</strong>。此举规避了逆旋转（如 VO-RoPE）在 BF16/FP8 精度下因离群通道导致的不可逆舍入误差，同时将单 Token KV 占用相比初代 MSA 压缩 4 倍，算术强度提升超一个数量级。</li>
+<li><strong>细粒度块稀疏注意力</strong>：将块大小从初代的 128 缩小至 B_k=16，每次选出 k=128 个块（保持 2,048 Token 预算），选择粒度精细 8 倍；同时 16 Token × 256 维的 8-bit KV 块恰好对齐 <strong>4 KiB SSD 页大小</strong>，避免卸载时的读放大。</li>
+<li><strong>压缩多头索引器</strong>：索引分支配备 16 个 Q 头与 1 个 128 维 K 头，每 4 个连续索引 K 通过可学习查询加权池化压缩为 1 个代表向量，使索引计算量与索引缓存同步削减 4 倍。推理打分仅需矩阵乘与最大值归约（无指数运算）；训练时与主干截断梯度，利用 KL 散度损失对齐主分支的注意力分布。</li>
+<li><strong>两层前瞻索引器（Indexer Lookahead）</strong>：从第 2 层（n\ge 2）起，第 n 层的索引分支直接读取第 n-2 层注意力后、MoE 前的残差流 x’_{n-2}，提前 2 个 MoE 块与 1 个注意力块完成选块，将索引计算、通信和跨介质 KV 预取完全移出解码关键路径。</li>
+</ul>
+<h3 id="2-原生多模态架构"><a href="#2-原生多模态架构" class="headerlink" title="2. 原生多模态架构"></a>2. 原生多模态架构</h3><p><img src="v2-73a52a6ac8cac3b54dd80d19981e4a71_1440w.png" alt="img"></p>
+<p>添加图片注释，不超过 140 字（可选）</p>
+<p>M4 从预训练起点即联合处理文本、图像与视频，其视觉通路采用统一时空框架：</p>
+<ul>
+<li><strong>动态分辨率与 MiniMax ViT</strong>：图像与视频帧按比例缩放并对齐 28 像素倍数；视觉编码器采用约 631M 参数、32 层的 ViT-H 骨干，弃用绝对位置编码和 CLS Token，改用 <strong>3D RoPE</strong>（80 维注意力头中 t, h, w 轴各分配 26 维，余 2 维不变）。视频被切分为最多包含 4 个压缩帧（8 个采样帧）的片段，段内执行双向跨帧注意力。</li>
+<li><strong>时空 Token 压缩</strong>：输入端每 2 帧合并并通过 2\times 14\times 14 3D 卷积投影（静态图复制成帧对）；输出端经两阶段 GELU MLP 投影器完成 2\times 2 空间融合。相比单帧 14\times 14 切片，图像 Token 压缩 4 倍、视频压缩 8 倍，随后与文本交错输入主干并统一施加 1D RoPE。</li>
+</ul>
+<h3 id="3-优化器、负载均衡、量化与草稿模型"><a href="#3-优化器、负载均衡、量化与草稿模型" class="headerlink" title="3. 优化器、负载均衡、量化与草稿模型"></a>3. 优化器、负载均衡、量化与草稿模型</h3><p>为保障超大规模多模态模型的训练稳定与推理低延迟，M4 在架构细节上引入了多项针对性设计：</p>
+<ul>
+<li><strong>改进版 Muon 优化器</strong>：对除 Embedding、LM Head 和 ViT 外的全部 2D 矩阵使用 Muon（ViT 保留 AdamW 以免性能退化），更新缩放系数设为 0.2\sqrt{\max(m,n)} 以匹配 AdamW 幅度；按语义边界拆分矩阵（如 QKV 与索引 Q 按头拆分、MLP 拆分 gate/up）分别正交化；设计了专用的 <strong>10 步 Newton-Schulz 迭代调度</strong>，在 TF32 下可将低至 10^{-5} 的归一化奇异值精准映射至 1 附近。</li>
+<li><strong>模态分离的 MoE 负载均衡</strong>：文本 Token 采用带“有符号不平衡计数器”的无辅助损失动态偏置路由（Token Choice）；视觉 Token 因空间相似性极易扎堆，采用块级专家选择路由（Block-Wise Expert Choice）以强制上限且避免因果泄露，且视觉负载不计入文本路由统计。</li>
+<li><strong>量化感知训练（QAT）</strong>：在kimi的技术报告里经常看到的东西。从 1M 长上下文中训练阶段开启并贯穿 SFT 与 RL，使训练、Rollout 与部署共享一致低精度格式。路由 MoE 线性层采用无随机 Hadamard 变换的 1D 块缩放 <strong>FP4</strong>；注意力投影、共享专家及稀疏注意力 QKV 采用 <strong>FP8</strong>；索引器 Q/K 采用块缩放 <strong>FP4</strong>；反向传播用反量化操作数执行 BF16 GEMM 并保持前反向精度匹配。</li>
+<li><strong>草稿模型与长上下文外推</strong>：预训练期搭配单层 MTP 加速收敛；1M 阶段起切换为独立的 <strong>5 层稠密 DSpark 草稿模型</strong>（梯度不回传至主模型）。长上下文扩展采用 YaRN 缩放频率，但因 MSA2 选中 Token 数恒定而省略注意力温度缩放。</li>
+</ul>
+<h3 id="三、-全栈底层基础设施（训练与推理）"><a href="#三、-全栈底层基础设施（训练与推理）" class="headerlink" title="三、 全栈底层基础设施（训练与推理）"></a>三、 全栈底层基础设施（训练与推理）</h3><h3 id="1-MSA2-硬件协同内核设计"><a href="#1-MSA2-硬件协同内核设计" class="headerlink" title="1. MSA2 硬件协同内核设计"></a>1. MSA2 硬件协同内核设计</h3><p>团队通过 Roofline 模型对 Q/KV 头比（G=128 提升 KV 复用与 MMA 利用率）、头维度（256 平衡 MMA 与 SFU 指数运算开销）以及反向遍历顺序进行了系统优化。在反向传播中，采用 Q-outer/KV-inner 遍历并结合共享 KV 在片上合并 dK 与 dV 梯度后再执行单次原子写，大幅削减全局原子写流量；TopK 阶段将 FP16 分数与 16-bit 块 ID 打包为 32-bit 键加速排序。内核基准实测显示，MSA2 相对初代 MSA 在 BF16 前向、BF16 反向、FP8 Prefill 和 FP8 Decode 上分别取得 <strong>3.98×、1.54×、4.48×、8.00×</strong> 的算力吞吐提升，全面领先 QSA、GLM DSA 与 DeepSeek-V4-Pro CSA。</p>
+<h3 id="2-大规模训练基础设施"><a href="#2-大规模训练基础设施" class="headerlink" title="2. 大规模训练基础设施"></a>2. 大规模训练基础设施</h3><p>为应对 2.74T 多模态长上下文训练的同步与容错难题，训练栈包含以下核心技术：</p>
+<ul>
+<li><strong>ViT 解耦与交错 Combined-1F1B 调度</strong>：ViT 全卡复制并在 LLM 前向开始前集中执行，选用选择性重计算替代激活卸载以防抢占 RDMA 带宽。</li>
+<li><strong>改造版 UltraEP 实时冗余专家</strong>：将热点专家的副本权重同步移至注意力前向阶段异步执行，并利用 GPU DMA 拷贝引擎流水化完成轻量级梯度归约，与注意力反向高度重叠。</li>
+<li><strong>视觉编码器三级自适应负载均衡</strong>：依次通过 DP 级样本预分配 → 图像级最小堆 LPT 迁移 → Token 级动态虚拟 ViT-CP（仅当长尾 max/mean &gt; 1.5 时触发）消除多分辨率与长视频导致的负载倾斜。</li>
+<li><strong>MagiSparse 长上下文 CP 与 KL 反向预取</strong>：面向 MSA2 双分支设计无填充上下文并行框架，并利用索引器 KL 反向仅依赖前向统计量的特点将其提前至 MoE Dispatch 反向通信窗口中执行，彻底掩盖通信等待。</li>
+<li><strong>Agent 驱动的故障诊断与极速恢复</strong>：构建硬件/中间件/应用三层遥测，结合全节点执行依赖图分析工具 <strong>MGraph</strong>（支持关键路径分析与 What-if 延迟回放）和 LLM 诊断 Agent，自动识别慢节点、通信挂起与静默数据损坏（SDC）；配合容器预编译缓存与 /dev/shm 异步内存 Checkpoint，大幅压低恢复时间。</li>
+</ul>
+<h3 id="3-高效推理框架"><a href="#3-高效推理框架" class="headerlink" title="3. 高效推理框架"></a>3. 高效推理框架</h3><p>推理栈面向国产超节点、通用 GPU 集群、超长上下文及低延迟交互场景构建了五大核心组件：</p>
+<ul>
+<li><strong>国产超节点（Zhenwu M890 / Ascend 950DT）极致优化</strong>：包含三项技术——利用索引器高分块优先访问特性跳过多数重缩放的<strong>推测式在线 Softmax</strong>（内核提速约 10%）；在高速互联超节点上<strong>独立拆分部署 2 层前瞻索引器</strong>（端到端降延迟 ~10%，吞吐损失 %）；以及 <strong>TP GEMM 计算通信融合</strong>（将 RMSNorm、RoPE、FP8 量化与 KV 写入融进 QK GEMM，Reduce-Scatter 融进 O GEMM，降延迟 ~8%）。</li>
+<li><strong>MFlashKV（SSD 卸载长上下文 KV）</strong>：完整历史 KV 驻留于本地或远端 SSD，HBM 仅保留压缩索引、Sink/局部块与热缓存。借助 2 层前瞻索引器提前规划缺页读取，通过 <strong>GPU 驱动的异步 I/O 引擎</strong>（拆分提交核与完成核，无需 CPU 介入或常驻轮询核）按 4 KiB 页预取，将存储 I/O 隐藏在计算之中。</li>
+<li><strong>注意力—FFN 解耦（AFD）</strong>：在非超节点设备上，将 Attention 与 MoE FFN 拆分为独立卡池并用微批次流水线连接，聚合多个 Attention Rank 的 Token 喂给 <strong>EP16</strong> FFN 组以逼近计算饱和，同时配合跨微批次共享专家融合和 INT8 Combine 减半通信量。</li>
+<li><strong>功耗感知（Power-Aware）内核与流水线优化</strong>：高利用率 Prefill 触发硬件功耗墙后，高耗能投影算子导致的降频会通过共享频率状态拖累下游 MSA2 和 MoE。团队选择接受硬件动态降频，通过优化投影算子的访存与布局降低单位操作能耗 E_{op}，为下游释放功耗预算，使多层 Prefill 延迟降低近 <strong>6%</strong>（过半收益源自下游提速）。</li>
+<li><strong>Fast MegaEngine（极低延迟小批次解码）</strong>：采用 8 路 TP，将每层编译为 Attention 侧与 MoE 侧两个<strong>持久化巨核（Persistent Megakernels）</strong>，在内核内直接推送 16 字节带周期标签的记录到对端 GPU 显存完成 TP All-Reduce（零集体通信库与主机同步），并划拨 Rank 0 专职提前一层运行索引分支与块 ID 推送，实现极致单请求/小批量解码速度。</li>
+</ul>
+<h3 id="四、-预训练与中训练配方"><a href="#四、-预训练与中训练配方" class="headerlink" title="四、 预训练与中训练配方"></a>四、 预训练与中训练配方</h3><ul>
+<li><strong>预训练（Pre-Training）</strong>：语料覆盖网页、书籍、学术文献、PDF、代码、视频以及 OCR、视觉定位、GUI 交互、视觉编程等专项视觉数据。从零开始在 <strong>24K</strong> 上下文长度上启用稀疏注意力训练；采用 WSD 学习率调度（峰值 2\times 10^{-5}，权重衰减 0.1）。ViT 先经 CoCa 框架预训练并融入 VLM 切换为 3D RoPE，再与主干联合训练（ViT 学习率为主干的 1/10）。</li>
+<li><strong>中训练（Mid-Training）</strong>：引入覆盖六大核心垂直领域（Coding、Cowork、Computer-Use Agents、Design、Recursive Self-Improvement、Cybersecurity）的 Agent 轨迹，并经过滤、去重、防基准泄露去污染与轮次级精修；训练轨迹兼容 Claude Code、Codex、OpenCode、Pi、WorkBuddy 等外部框架及原生 MiniMax Code，同时训练 <strong>5 档显式推理深度</strong>（low、medium、high、xhigh、max）。中训练分三阶段推进：</li>
+<li><strong>Stage 1</strong>：使用 YaRN 将上下文扩展至 <strong>192K</strong>，大规模引入 Agent 轨迹的同时保留高比例自然语料防止遗忘；</li>
+<li><strong>Stage 2</strong>：将上下文进一步扩展至 <strong>1M</strong>，保持 Stage 1 末期学习率并重新平衡长度分桶采样；</li>
+<li><strong>Stage 3</strong>：在 ChatML 格式的轨迹主导数据上进行 SFT，构建高质量的 RL 冷启动基座。</li>
+</ul>
+<h3 id="五、-后训练体系：可持续扩展的-RL-范式"><a href="#五、-后训练体系：可持续扩展的-RL-范式" class="headerlink" title="五、 后训练体系：可持续扩展的 RL 范式"></a>五、 后训练体系：可持续扩展的 RL 范式</h3><p>M4 的后训练围绕“规模化强化学习”打造了数据合成、算法训练与系统底座三大支柱。</p>
+<h3 id="1-MSynth：全自动化-RL-任务合成与精炼系统"><a href="#1-MSynth：全自动化-RL-任务合成与精炼系统" class="headerlink" title="1. MSynth：全自动化 RL 任务合成与精炼系统"></a>1. MSynth：全自动化 RL 任务合成与精炼系统</h3><p><img src="v2-417319dd3010d76e539e5511924d64b1_1440w.png" alt="img"></p>
+<p>添加图片注释，不超过 140 字（可选）</p>
+<p>MSynth 将跨领域任务统一封装为 <strong>Harbor 格式</strong>的 (Query, World, Verifier) 三元组（自然语言需求、隔离可复现沙箱世界、严格隐藏的可执行校验器），覆盖编程、办公协同、电脑操作与网络安全四大方向：</p>
+<ul>
+<li><strong>标准流水线 + 三条反馈驱动的定向流水线</strong>：主干流水线从真实开源仓库/PR 及真实工作流中挖掘构建任务；三条定向流水线分别负责“弱项类别定向合成”、“脱敏线上轨迹失败模式挖掘”以及“授权内部工作区快照回放”，将真实失败闭环转化为训练燃料。</li>
+<li><strong>Mill 自动化质量精炼环</strong>：固定题目描述与基础镜像，由上下文严格隔离的 <strong>Author（出题/改校验器）→ Solver（盲测解题）→ Reviewer（回放审计）</strong> 三个智能体协作，依次通过需求驱动编写（含替代解与单需求陷阱）、无 Agent 机械门控验证、盲测 Rollout 审查与规则状态机迭代，系统性压低假阴性（FN）与假阳性（FP）并封堵 Reward Hacking 漏洞。</li>
+</ul>
+<h3 id="2-Scale-Out：28-个领域专精-RL-专家"><a href="#2-Scale-Out：28-个领域专精-RL-专家" class="headerlink" title="2. Scale Out：28 个领域专精 RL 专家"></a>2. Scale Out：28 个领域专精 RL 专家</h3><p>为避免不同轨迹长度、交互协议与奖励结构之间的跨领域干扰，团队基于同一 SFT 检查点在多集群并行训练了 <strong>28 个领域专家</strong>，涵盖 7 大类以上垂直方向：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>领域</th>
+<th>代表性专精方向</th>
+<th>专家数量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coding</td>
+<td>缺陷修复、仓库生成、代码迁移、代码质量优化、机器学习、GPU/CUDA 内核优化、算法与系统优化、底层性能工程、智能体行为对齐</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Terminal Use &amp; Agent</td>
+<td>复杂 Shell 与命令行工具、Linux 运维、企业工作流自动化、专业知识交付、深度研究、商业模拟</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Computer Use</td>
+<td>GUI 定位、通用电脑操作、办公生产力软件、创意软件</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Design &amp; Artifacts</td>
+<td>3D 生成与 Code-to-Video；游戏开发、矢量图形（SVG）与 Web 开发</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Science</td>
+<td>数学与科学求解、跨学科专家知识</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>股票研究、财务建模与估值、并购尽调、会计与税务合规、量化与风控建模</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Cybersecurity</td>
+<td>代码审计、漏洞修复、逆向工程、威胁狩猎、Web3 安全、密码分析</td>
+<td>1</td>
+</tr>
+<tr>
+<td>其他专业领域</td>
+<td>法律与咨询；电路与芯片工程</td>
+<td>2</td>
+</tr>
+<tr>
+<td>总计</td>
+<td>7+ 领域</td>
+<td>28</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>算法层面，M4 采用 <strong>CISPO</strong>（截断重要性采样策略优化，这也算是minimax的特色了，提出后一直在坚持）并在 <strong>FP4</strong> 精度下训练，同时引入多项关键机制：</p>
+<ul>
+<li><strong>训练稳定性优化</strong>：适当调高 AdamW 的 \epsilon 参数以阻尼未采样词表 Token 的微小 Softmax 残差梯度漂移；在 FP4 RL 中按需启用高精度 SFT 主权重初始化或随机舍入（Stochastic Rounding）避免微小更新在量化中丢失。</li>
+<li><strong>推理深度控制（联合长度与轮次惩罚）</strong>：实验发现仅惩罚推理 Token 长度会诱导模型缩短单轮思考却通过高频工具调用拆碎流程。团队提出基于群组相对分位数基线的“推理 Token + 交互轮次”联合惩罚，并约束最大扣分 C_{max}&lt;1 以确保成功轨迹的奖励恒高于失败轨迹。在 DeepSWE v1.1 上，联合惩罚使各推理档位均获得更高通过率，同时总输出 Token 减少约 <strong>20%</strong>。</li>
+</ul>
+<h3 id="3-Scale-In：多教师在线策略蒸馏（MOPD）"><a href="#3-Scale-In：多教师在线策略蒸馏（MOPD）" class="headerlink" title="3. Scale In：多教师在线策略蒸馏（MOPD）"></a>3. Scale In：多教师在线策略蒸馏（MOPD）</h3><p>训练完 28 个专精模型后，M4 通过 <strong>MOPD</strong> 将其融合成单一通用模型：学生模型在线（On-Policy）生成轨迹，对应的冻结领域专家仅通过批量 Prefill 对学生采样 Token 进行打分，以截断的对数概率差 A<em>t^{(d)}=\text{clip}(\log \pi</em>{E<em>d} - \log \pi</em>{\text{roll}}) 作为稠密 Token 级优势带入 CISPO 优化（免去专家独立部署环境与输出全词表 logits 的巨额开销）。两大关键改进决定了大规模 MOPD 的成败：</p>
+<ul>
+<li><strong>调低 Muon 动量至</strong> \beta=0.80：在线异步蒸馏中默认 \beta=0.95 会过度压低各向同性噪声底噪，导致微弱系统偏差被 Newton-Schulz 放大成参数漂移并引发早期过冲；降至 0.80 后 100 步纯噪声位移缩减至 0.464×，对数概率差平稳收敛至更优平台（约 -0.048）。</li>
+<li><strong>分阶段视野扩展（Staged Horizon Expansion）</strong>：直接蒸馏完整长轨迹会让尾部的 OOD 偏离状态污染梯度。先在截断前缀上蒸馏仅需全长训练 <strong>10%–15%</strong> 的 GPU 小时即可抹平 80%+ 差距，随后按需扩展视野，最终以 <strong>不到 40%</strong> 的算力达到甚至小幅超越单域专家天花板。</li>
+</ul>
+<h3 id="4-Forge-后训练基础设施与-AFlow-执行层"><a href="#4-Forge-后训练基础设施与-AFlow-执行层" class="headerlink" title="4. Forge 后训练基础设施与 AFlow 执行层"></a>4. Forge 后训练基础设施与 AFlow 执行层</h3><p>面向 2.74T 模型、百万上下文与数十位专家并发的后训练需求，MiniMax 全面升级了 <strong>Forge</strong> 并配套推出零侵入执行层 <strong>AFlow</strong>：</p>
+<ul>
+<li><strong>预测式 Rollout 调度与原地热切换</strong>：Rollout 与 Trainer 共享算力池，推理侧实行 Encode-Prefill-Decode（EPD）解耦。利用 RL 闭环的可观测性，AFlow 的全局会话表与统一轨迹预测器每 5 秒上报工具返回波峰与剩余生成预测，Forge 据此在 <strong>5–10 秒内完成原地 P/D 角色热切换</strong>，并将预测长尾轨迹提前路由至 Fast MegaEngine，有效吞吐较固定配比与滞后扩缩容分别提升 <strong>51%</strong> 和 <strong>13%</strong>。</li>
+<li><strong>快车道半异步 RL</strong>：训练批次凑满后，主集群立即切入 Trainer 更新参数，少量 Fast MegaEngine 节点（或在 OPD 下复用轻载 Expert 节点）组成“快车道”并行收尾长尾轨迹，使 P90 和 P99 离策略陈旧度（staleness）分别下降 <strong>37%</strong> 和 <strong>68%</strong>。</li>
+<li><strong>Checkpoint Service 与增量专家热切换</strong>：统一管理分布式内存/SSD 存储池与权重格式转换，使 3T 级模型专家切换耗时压至 <strong>10 秒以内</strong>；同时利用同源专家权重差稀疏特性仅存储并经 RDMA 传输压缩增量（仅为全量的 <strong>1%–10%</strong>），让数十个专家高效分时复用硬件。</li>
+<li><strong>Rollout—训练双向协同优化</strong>：</li>
+<li><em>Tree-MSA</em>：将含上下文压缩、历史改写与子智能体调用的多轮轨迹合并为前缀树，搭配主路径优先打包与树感知 MSA2，完全消除长前缀重复计算；</li>
+<li><em>Rollout 驱动的 EPLB</em>：直接利用 Rollout 真实路由统计指导跨节点专家洗牌、层内节点内临时缓冲区专家复制及下一轮静态副本布局，训练提速约 <strong>15%</strong>，Decode 吞吐 <strong>+18%</strong>，小 EP 下 Prefill 吞吐 <strong>+6%</strong>；</li>
+<li><em>在线 DSpark 联合训练与锚点重放（RAR）</em>：在 Rollout 真实拒绝的高熵锚点位置监督草稿模型，防止策略漂移导致接受长度衰退（EAL 稳定维持在 4.4–4.6）；</li>
+<li><em>共享 Vision Encoder</em>：训练直接复用 Rollout 写入存储池的 ViT 特征，多模态 RL 端到端吞吐 <strong>+4.6%</strong>。</li>
+<li><strong>分级在线容错与 AFlow 零侵入接入</strong>：通过单步异步快照、HBM 权重句柄守护进程（进程崩溃 ~7 秒恢复）与可抢占备用节点池保障长周期稳定运行；AFlow 通过兼容 OpenAI/Anthropic 协议的推理网关，无需修改任何外部 Agent 框架（如 Claude Code、Codex、OpenCode 等）源码即可无缝接入 RL 训练。</li>
+</ul>
+<h3 id="六、-局限性与未来方向"><a href="#六、-局限性与未来方向" class="headerlink" title="六、 局限性与未来方向"></a>六、 局限性与未来方向</h3><ul>
+<li><strong>预训练与中训练扩展空间</strong>：预训练规模与专业领域数据覆盖仍有较大提升空间，中训练数据规模及流水线分阶段细粒度评估体系尚待完善。</li>
+<li><strong>与顶级闭源模型的差距</strong>：尽管在开源领域全面领跑，但在复杂软件工程等前沿任务上与最强闭源旗舰之间仍存在能力差距。</li>
+<li><strong>推理深度分配与执行可靠性</strong>：模型按任务难度动态匹配推理深度与 Token 消耗的能力、对专家级细粒度要求的严格遵循，以及“声明内容与实际生成产物之间的一致性”仍需加强。</li>
+<li><strong>真实桌面电脑操作（Computer Use）的实用性</strong>：多轮感知与思考延迟导致常规桌面操作仍慢于人类，且桌面端（尤其是 Windows）仍存在与用户争抢键鼠和窗口焦点的问题，亟需模型、框架与操作系统协同推进非侵入式人机协作。</li>
+<li><strong>代码驱动设计的逼真度与工业规模</strong>：人物与动物等有机体的写实度与自然运动、复杂多体物理规律以及 3A 级游戏完整制作仍面临挑战。</li>
+<li><strong>科学领域纵深不足</strong>：科学科研与专业方法论的规模化训练仍处于早期阶段。</li>
+<li><strong>Hero Run 与多专家融合瓶颈</strong>：RL 数据与环境复杂度仍有巨大扩展空间，且多教师蒸馏整合时不同专家的行为冲突仍可能导致融合模型偶尔未能同时达到单域专家的最优性能与 Token 效率。</li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="http://jiang54864.github.io">姜将</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="http://jiang54864.github.io/%E7%AC%94%E8%AE%B0/MiniMax-M4%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A%E8%A7%A3%E8%AF%BB/">http://jiang54864.github.io/%E7%AC%94%E8%AE%B0/MiniMax-M4%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A%E8%A7%A3%E8%AF%BB/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="http://jiang54864.github.io" target="_blank">姜将的个人博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/LLM/">LLM</a></div><div class="post_share"><div class="social-share" data-image="https://pic1.imgdb.cn/item/6794d01ad0e0a243d4f7e064.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/%E7%AC%94%E8%AE%B0/deepseek-herness%E6%9E%B6%E6%9E%84%E8%A7%A3%E6%9E%90/" title="deepseek harness架构解析"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">deepseek harness架构解析</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/%E7%AC%94%E8%AE%B0/codex-harness%E6%9E%B6%E6%9E%84%E8%A7%A3%E6%9E%90/" title="codex harness架构解析"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-04</div><div class="title">codex harness架构解析</div></div></a></div><div><a href="/%E7%AC%94%E8%AE%B0/code%E6%9E%B6%E6%9E%84%E8%A7%A3%E6%9E%90/" title="claude code架构解析"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-03</div><div class="title">claude code架构解析</div></div></a></div><div><a href="/%E7%AC%94%E8%AE%B0/%E4%B8%BB%E6%B5%81%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%AD%E7%BB%83agent%E8%83%BD%E5%8A%9B%E7%9A%84/" title="主流大模型是如何训练agent能力的"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-01</div><div class="title">主流大模型是如何训练agent能力的</div></div></a></div><div><a href="/paper/%E5%89%8D%E6%AE%B5%E6%97%B6%E9%97%B4%E7%9C%8B%E7%9A%84Agentic%20RL%E8%AE%BA%E6%96%87/" title="前段时间看的Agentic RL论文"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-04-29</div><div class="title">前段时间看的Agentic RL论文</div></div></a></div><div><a href="/%E5%AE%9E%E9%AA%8C/%E5%80%9F%E5%8A%A9ollama%E6%9C%AC%E5%9C%B0%E8%BF%90%E8%A1%8Cqwen2-5/" title="借助ollama本地运行各种开源大模型"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-01-12</div><div class="title">借助ollama本地运行各种开源大模型</div></div></a></div><div><a href="/paper/%E5%89%8D%E6%AE%B5%E6%97%B6%E9%97%B4%E7%9C%8B%E7%9A%84skill%E3%80%81OPD%E3%80%81%E4%BF%A1%E7%94%A8%E5%88%86%E9%85%8D%E8%AE%BA%E6%96%87/" title="前段时间看的skill、OPD、信用分配论文"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-07</div><div class="title">前段时间看的skill、OPD、信用分配论文</div></div></a></div></div></div><hr/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://pic1.imgdb.cn/item/6794d01ad0e0a243d4f7e064.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">姜将</div><div class="author-info__description">记录学习中的知识与收获</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">42</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">25</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/JIANG54864"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="tencent://AddContact/?fromId=45&amp;fromSubId=1&amp;subcmd=all&amp;uin=2792663690&amp;website=www.oicqzone.com" target="_blank" title="点击添加我的QQ"><i class="fab fa-qq"></i></a><a class="social-icon" href="https://www.helloimg.com/i/2025/01/25/6794f016e9b99.png" target="_blank" title="点击添加我的微信"><i class="fab fa-weixin"></i></a><a class="social-icon" href="mailto:jiangsw2022@163.com" target="_blank" title="给我发邮件"><i class="fas fa-envelope"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来到我的博客网站！若有需要，可通过上方联系方式找到我。</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E3%80%81-%E6%A6%82%E8%A7%88"><span class="toc-number">1.</span> <span class="toc-text">一、 概览</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8C%E3%80%81-%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1"><span class="toc-number">2.</span> <span class="toc-text">二、 模型架构设计</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-MiniMax-Sparse-Attention-2%EF%BC%88MSA2%EF%BC%89"><span class="toc-number">3.</span> <span class="toc-text">1. MiniMax Sparse Attention 2（MSA2）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%8E%9F%E7%94%9F%E5%A4%9A%E6%A8%A1%E6%80%81%E6%9E%B6%E6%9E%84"><span class="toc-number">4.</span> <span class="toc-text">2. 原生多模态架构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E4%BC%98%E5%8C%96%E5%99%A8%E3%80%81%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1%E3%80%81%E9%87%8F%E5%8C%96%E4%B8%8E%E8%8D%89%E7%A8%BF%E6%A8%A1%E5%9E%8B"><span class="toc-number">5.</span> <span class="toc-text">3. 优化器、负载均衡、量化与草稿模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%89%E3%80%81-%E5%85%A8%E6%A0%88%E5%BA%95%E5%B1%82%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%EF%BC%88%E8%AE%AD%E7%BB%83%E4%B8%8E%E6%8E%A8%E7%90%86%EF%BC%89"><span class="toc-number">6.</span> <span class="toc-text">三、 全栈底层基础设施（训练与推理）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-MSA2-%E7%A1%AC%E4%BB%B6%E5%8D%8F%E5%90%8C%E5%86%85%E6%A0%B8%E8%AE%BE%E8%AE%A1"><span class="toc-number">7.</span> <span class="toc-text">1. MSA2 硬件协同内核设计</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%A4%A7%E8%A7%84%E6%A8%A1%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD"><span class="toc-number">8.</span> <span class="toc-text">2. 大规模训练基础设施</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%AB%98%E6%95%88%E6%8E%A8%E7%90%86%E6%A1%86%E6%9E%B6"><span class="toc-number">9.</span> <span class="toc-text">3. 高效推理框架</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9B%9B%E3%80%81-%E9%A2%84%E8%AE%AD%E7%BB%83%E4%B8%8E%E4%B8%AD%E8%AE%AD%E7%BB%83%E9%85%8D%E6%96%B9"><span class="toc-number">10.</span> <span class="toc-text">四、 预训练与中训练配方</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%94%E3%80%81-%E5%90%8E%E8%AE%AD%E7%BB%83%E4%BD%93%E7%B3%BB%EF%BC%9A%E5%8F%AF%E6%8C%81%E7%BB%AD%E6%89%A9%E5%B1%95%E7%9A%84-RL-%E8%8C%83%E5%BC%8F"><span class="toc-number">11.</span> <span class="toc-text">五、 后训练体系：可持续扩展的 RL 范式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-MSynth%EF%BC%9A%E5%85%A8%E8%87%AA%E5%8A%A8%E5%8C%96-RL-%E4%BB%BB%E5%8A%A1%E5%90%88%E6%88%90%E4%B8%8E%E7%B2%BE%E7%82%BC%E7%B3%BB%E7%BB%9F"><span class="toc-number">12.</span> <span class="toc-text">1. MSynth：全自动化 RL 任务合成与精炼系统</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-Scale-Out%EF%BC%9A28-%E4%B8%AA%E9%A2%86%E5%9F%9F%E4%B8%93%E7%B2%BE-RL-%E4%B8%93%E5%AE%B6"><span class="toc-number">13.</span> <span class="toc-text">2. Scale Out：28 个领域专精 RL 专家</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-Scale-In%EF%BC%9A%E5%A4%9A%E6%95%99%E5%B8%88%E5%9C%A8%E7%BA%BF%E7%AD%96%E7%95%A5%E8%92%B8%E9%A6%8F%EF%BC%88MOPD%EF%BC%89"><span class="toc-number">14.</span> <span class="toc-text">3. Scale In：多教师在线策略蒸馏（MOPD）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-Forge-%E5%90%8E%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E4%B8%8E-AFlow-%E6%89%A7%E8%A1%8C%E5%B1%82"><span class="toc-number">15.</span> <span class="toc-text">4. Forge 后训练基础设施与 AFlow 执行层</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%AD%E3%80%81-%E5%B1%80%E9%99%90%E6%80%A7%E4%B8%8E%E6%9C%AA%E6%9D%A5%E6%96%B9%E5%90%91"><span class="toc-number">16.</span> <span class="toc-text">六、 局限性与未来方向</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/%E7%AC%94%E8%AE%B0/MiniMax-M4%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A%E8%A7%A3%E8%AF%BB/" title="MiniMax-M4技术报告解读">MiniMax-M4技术报告解读</a><time datetime="2026-12-06T16:15:43.000Z" title="发表于 2026-12-07 00:15:43">2026-12-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/%E7%AC%94%E8%AE%B0/deepseek-herness%E6%9E%B6%E6%9E%84%E8%A7%A3%E6%9E%90/" title="deepseek harness架构解析">deepseek harness架构解析</a><time datetime="2026-11-04T14:29:12.000Z" title="发表于 2026-11-04 22:29:12">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/%E7%AC%94%E8%AE%B0/codex-harness%E6%9E%B6%E6%9E%84%E8%A7%A3%E6%9E%90/" title="codex harness架构解析">codex harness架构解析</a><time datetime="2026-11-04T12:35:58.000Z" title="发表于 2026-11-04 20:35:58">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/%E7%AC%94%E8%AE%B0/code%E6%9E%B6%E6%9E%84%E8%A7%A3%E6%9E%90/" title="claude code架构解析">claude code架构解析</a><time datetime="2026-11-03T05:29:14.000Z" title="发表于 2026-11-03 13:29:14">2026-11-03</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/%E7%AC%94%E8%AE%B0/%E5%A4%9A%E6%A8%A1%E6%80%81%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%A2%B3%E7%90%86/" title="多模态大模型梳理">多模态大模型梳理</a><time datetime="2026-07-22T15:40:38.000Z" title="发表于 2026-07-22 23:40:38">2026-07-22</time></div></div></div></div><div class="card-widget card-visitor-map"><div class="item-headline"><i class="fas fa-globe-asia"></i><span>访客足迹</span></div><div class="item-content"><iframe title="近期访客的大致地理分布" src="/widgets/visitor-map.html"
+  sandbox="allow-scripts allow-top-navigation-by-user-activation" referrerpolicy="no-referrer"
+  style="display:block;width:100%;height:auto;aspect-ratio:2/1;border:0;border-radius:6px"></iframe>
+</div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By 姜将</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="直达评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"]],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.1
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, ''],
+        insertScript: [200, () => {
+          document.querySelectorAll('mjx-container').forEach(node => {
+            if (node.hasAttribute('display')) {
+              btf.wrap(node, 'div', { class: 'mathjax-overflow' })
+            } else {
+              btf.wrap(node, 'span', { class: 'mathjax-overflow' })
+            }
+          });
+        }, '', false]
+      }
+    }
+  }
+  
+  const script = document.createElement('script')
+  script.src = 'https://cdn.jsdelivr.net/npm/mathjax/es5/tex-mml-chtml.min.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex/dist/contrib/copy-tex.min.js"></script><script>(() => {
+  document.querySelectorAll('#article-container span.katex-display').forEach(item => {
+    btf.wrap(item, 'div', { class: 'katex-wrap'})
+  })
+})()</script><script>(() => {
+  const $mermaidWrap = document.querySelectorAll('#article-container .mermaid-wrap')
+  if ($mermaidWrap.length) {
+    window.runMermaid = () => {
+      window.loadMermaid = true
+      const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+      Array.from($mermaidWrap).forEach((item, index) => {
+        const mermaidSrc = item.firstElementChild
+        const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+        const mermaidID = 'mermaid-' + index
+        const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+        mermaid.mermaidAPI.render(mermaidID, mermaidDefinition, (svgCode) => {
+          mermaidSrc.insertAdjacentHTML('afterend', svgCode)
+        })
+      })
+    }
+
+    const loadMermaid = () => {
+      window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid@9.4.3/dist/mermaid.min.js').then(runMermaid)
+    }
+
+    btf.addModeChange('mermaid', () => {
+      window.runMermaid()
+    })
+
+    window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+  }
+})()</script><script>function getGiscusTheme (theme) {
+  return theme === 'dark' ? 'dark' : 'light'
+}
+
+function loadGiscus () {
+  const config = Object.assign({
+    src: 'https://giscus.app/client.js',
+    'data-repo': 'JIANG54864/JIANG54864.github.io',
+    'data-repo-id': 'R_kgDOIrh5dw',
+    'data-category-id': 'DIC_kwDOIrh5d84DKTIJ',
+    'data-mapping': 'pathname',
+    'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+    'data-reactions-enabled': '1',
+    crossorigin: 'anonymous',
+    async: true
+  },{"data-category":"Announcements","data-mapping":"pathname","data-strict":"1","data-lang":"zh-CN","data-input-position":"top","data-loading":"lazy","data-reactions-enabled":"1","data-emit-metadata":"0"})
+
+  let ele = document.createElement('script')
+  for (let key in config) {
+    ele.setAttribute(key, config[key])
+  }
+  document.getElementById('giscus-wrap').insertAdjacentElement('afterbegin',ele)
+}
+
+function changeGiscusTheme (theme) {
+  function sendMessage(message) {
+    const iframe = document.querySelector('iframe.giscus-frame')
+    if (!iframe) return
+    iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app')
+  }
+
+  sendMessage({
+    setConfig: {
+      theme: getGiscusTheme(theme)
+    }
+  });
+}
+
+btf.addModeChange('giscus', changeGiscusTheme)
+
+if ('Giscus' === 'Giscus' || !false) {
+  if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+  else loadGiscus()
+} else {
+  function loadOtherComment () {
+    loadGiscus()
+  }
+}</script></div><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="true"></script><script id="click-heart" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/click-heart.min.js" async="async" mobile="false"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

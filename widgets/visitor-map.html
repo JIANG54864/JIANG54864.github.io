@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://waust.at/m.js https://whos.amung.us/pingjs/; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src https://widgets.amung.us">
+  <title>访客足迹</title>
+  <style>
+    html, body { margin: 0; overflow: hidden; }
+    #map {
+      position: relative;
+      width: 250px;
+      height: 125px;
+      overflow: hidden;
+      transform-origin: top left;
+      background: #182737 url(https://widgets.amung.us/mapbacks/night.jpg) center / cover;
+    }
+    #status {
+      position: absolute;
+      inset: auto 0 0;
+      margin: 0;
+      padding: 4px;
+      color: white;
+      background: rgb(0 0 0 / 60%);
+      font: 12px/1.5 sans-serif;
+      text-align: center;
+    }
+    #map > span { position: absolute; inset: 0; cursor: pointer; }
+    #map:has(> span > img) #status { display: none; }
+  </style>
+</head>
+<body>
+  <main id="map" aria-label="按访问 IP 估算的近期访客分布">
+    <p id="status">访客地图加载中…</p>
+    <script id="_waublog">
+      const map = document.getElementById('map')
+      const statusText = document.getElementById('status')
+      function fitMap() {
+        map.style.transform = 'scale(' + document.documentElement.clientWidth / map.offsetWidth + ')'
+      }
+      fitMap()
+      window.addEventListener('resize', fitMap)
+
+      if (location.hostname === 'jiang54864.github.io') {
+        window._wau = [['map', 'xcmc5q8yi9', 'blog', '250', '125', 'night', 'default-orange']]
+        const widget = document.createElement('script')
+        widget.src = 'https://waust.at/m.js'
+        widget.async = true
+        document.head.appendChild(widget)
+        // The provider inserts the map above the status once visitor data arrives.
+        setTimeout(() => { statusText.textContent = '访客地图暂时无法加载' }, 10000)
+      } else {
+        statusText.textContent = '预览模式 · 上线后显示访客足迹'
+      }
+    </script>
+    <noscript><style>#status { display: none; }</style>启用 JavaScript 后可查看访客地图。</noscript>
+  </main>
+</body>
+</html>
